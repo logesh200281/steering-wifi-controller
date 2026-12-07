@@ -1,3 +1,4 @@
+
 {
   "name": "ets2-wifi-mobile-controller",
   "private": true,
@@ -18,6 +19,6 @@
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.4",
-    "vite": "^6.0.5"
+    "vite": "6.4.6"
   }
 }
