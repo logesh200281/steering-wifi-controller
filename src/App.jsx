@@ -466,7 +466,7 @@ useEffect(() => {
 
           <div>
             <strong>
-              ROADLINK <span>ETS2</span>
+             logesh <span>ETS2</span>
             </strong>
 
             <small>WIRELESS TRUCK CONTROLLER</small>
