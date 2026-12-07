@@ -177,7 +177,7 @@ function SteeringWheel({ value, onChange, onRelease }) {
       >
         <img
           className="wheel-image"
-          src="../Public/Steering.png"
+          src="../public/Steering.png"
           alt="Steering Wheel"
           draggable="false"
         />
