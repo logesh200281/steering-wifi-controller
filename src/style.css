@@ -1,0 +1,1645 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  font-family: Inter, sans-serif;
+  color: #edf2f8;
+  background: #090e14;
+  font-synthesis: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 50% -20%, #253448 0%, transparent 55%),
+    #090e14;
+}
+
+button {
+  color: inherit;
+  font: inherit;
+  border: 0;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+.app-shell {
+  width: 100%;
+  max-width: 1800px;
+  min-height: 100dvh;
+  height: 100dvh;
+  margin: auto;
+  padding: clamp(9px, 1.4vw, 20px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow: hidden;
+}
+
+/* HEADER */
+
+.topbar {
+  flex: 0 0 52px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  border-bottom: 1px solid #263444;
+  padding-bottom: 9px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: auto;
+}
+
+.brand-mark {
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: linear-gradient(145deg, #ffc45d, #c77d20);
+  color: #101720;
+  font: 800 27px 'Barlow Condensed';
+  font-style: italic;
+}
+
+.brand strong {
+  font: 800 20px 'Barlow Condensed';
+  letter-spacing: 1.5px;
+}
+
+.brand strong span {
+  color: #f2b64e;
+}
+
+.brand small {
+  display: block;
+  margin-top: 1px;
+  color: #8190a2;
+  font-size: 8px;
+  letter-spacing: 1.7px;
+}
+
+.connection {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border: 1px solid;
+  border-radius: 30px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.online {
+  color: #67dda3;
+  background: #143126;
+  border-color: #286449;
+}
+
+.offline {
+  color: #e9b15c;
+  background: #302719;
+  border-color: #614923;
+}
+
+.icon-btn {
+  width: 37px;
+  height: 37px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #1b2836;
+  border: 1px solid #354658;
+}
+
+/* MAIN LAYOUT */
+
+.drive-layout {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(260px, 0.75fr);
+  gap: 13px;
+}
+
+.steering-panel,
+.right-panel,
+.bottom-controls {
+  min-width: 0;
+  min-height: 0;
+  background: linear-gradient(145deg, #192431, #111923);
+  border: 1px solid #2c3b4b;
+  border-radius: 17px;
+  box-shadow: 0 10px 30px #0004;
+}
+
+.steering-panel {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(10px, 1.5vw, 19px);
+}
+
+.section-top {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: #dbe4ed;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.mode-switch {
+  display: flex;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 9px;
+  background: #0b121a;
+}
+
+.mode-switch button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 7px 10px;
+  border-radius: 7px;
+  background: transparent;
+  color: #8c9bac;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.mode-switch button.selected {
+  background: #34465a;
+  color: #ffc15b;
+}
+
+/* STEERING WHEEL */
+
+.wheel-area {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  overflow: hidden;
+}
+
+.steering-wheel {
+  width: min(72%, 68vh, 570px);
+  max-width: 100%;
+  aspect-ratio: 1;
+  flex: 0 1 auto;
+  touch-action: none;
+  cursor: grab;
+  transform: rotate(var(--wheel-rotation, 0deg));
+  transition: transform 380ms cubic-bezier(.2, .8, .2, 1);
+  filter: drop-shadow(0 15px 14px #0009);
+}
+
+.steering-wheel.dragging {
+  transition: none;
+  cursor: grabbing;
+}
+
+.wheel-outer {
+  width: 100%;
+  height: 100%;
+  padding: 5.5%;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #aab4bf, #354352 40%, #111923 75%, #778493);
+  box-shadow:
+    inset 0 0 0 3px #c3ccd4,
+    inset 0 0 0 7px #394654,
+    0 0 0 3px #080d12;
+}
+
+.wheel-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 50%;
+  border: clamp(9px, 1.2vw, 17px) solid #171e27;
+  background:
+    radial-gradient(circle, #263443 0 27%, transparent 28%),
+    linear-gradient(145deg, #536171, #151e29 55%, #394653);
+  box-shadow:
+    inset 0 0 0 3px #647281,
+    inset 0 0 15px #000c;
+}
+
+.wheel-spoke {
+  position: absolute;
+  z-index: 1;
+  background: linear-gradient(90deg, #222c37, #8996a3 48%, #303c49);
+  border: 1px solid #8793a0;
+  box-shadow: 0 3px 5px #0009;
+}
+
+.spoke-top {
+  width: 13%;
+  height: 39%;
+  top: 0;
+  left: 43.5%;
+  clip-path: polygon(15% 0, 85% 0, 100% 100%, 0 100%);
+}
+
+.spoke-left {
+  width: 39%;
+  height: 12%;
+  left: 4%;
+  top: 58%;
+  transform: rotate(24deg);
+  border-radius: 5px;
+}
+
+.spoke-right {
+  width: 39%;
+  height: 12%;
+  right: 4%;
+  top: 58%;
+  transform: rotate(-24deg);
+  border-radius: 5px;
+}
+
+.wheel-hub {
+  position: absolute;
+  z-index: 2;
+  width: 37%;
+  height: 37%;
+  top: 31.5%;
+  left: 31.5%;
+  border-radius: 50%;
+  border: clamp(3px, .5vw, 6px) solid #788695;
+  background: radial-gradient(circle at 35% 25%, #536579, #1b2633 70%);
+  box-shadow:
+    inset 0 0 0 3px #263443,
+    0 5px 10px #0009;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.hub-logo {
+  color: #f3bd59;
+  font: 800 clamp(12px, 1.7vw, 23px) 'Barlow Condensed';
+  letter-spacing: 1px;
+}
+
+.hub-detail {
+  margin-top: 2px;
+  color: #a9b5c1;
+  font-size: clamp(7px, .8vw, 10px);
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.wheel-caption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #e3eaf1;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.wheel-caption span {
+  color: #e9ad49;
+}
+
+.wheel-subcaption {
+  color: #75879a;
+  font-size: 8px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.steering-status {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #8292a4;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.steering-track {
+  position: relative;
+  flex: 1;
+  height: 5px;
+  border-radius: 10px;
+  background: #080e15;
+}
+
+.steering-track::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: #778493;
+}
+
+.steering-track i {
+  position: absolute;
+  z-index: 1;
+  top: -3px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #f1b34c;
+  transform: translateX(-50%);
+  box-shadow: 0 0 9px #e8aa4288;
+}
+
+/* GYRO */
+
+.gyro-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+  color: #e9b34f;
+}
+
+.gyro-card strong {
+  font: 700 20px 'Barlow Condensed';
+  letter-spacing: 1.5px;
+}
+
+.gyro-card span,
+.gyro-card small {
+  color: #91a0b0;
+  font-size: 10px;
+}
+
+.calibrate {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 15px;
+  border-radius: 8px;
+  background: #2c3c4e;
+  color: #f5bd5b;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+/* PEDALS */
+
+.right-panel {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(10px, 1.5vw, 19px);
+}
+
+.pedal-heading {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #e1e8ef;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.pedal-heading small {
+  color: #8190a2;
+  font-size: 8px;
+  letter-spacing: 1px;
+}
+
+.pedals {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(9px, 1.5vw, 18px);
+  margin: 14px 0;
+}
+
+.pedals .control-btn {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 12px 6px 18px;
+  border-radius: 14px;
+  position: relative;
+  overflow: hidden;
+  transition: filter .12s, transform .12s;
+}
+
+.brake-pedal {
+  background: linear-gradient(160deg, #513039, #241a22);
+  border: 1px solid #85505a;
+}
+
+.throttle-pedal {
+  background: linear-gradient(160deg, #2e5143, #172b25);
+  border: 1px solid #477b62;
+}
+
+.pedals .control-btn:active {
+  filter: brightness(1.35);
+  transform: scale(.985);
+}
+
+.pedal-metal {
+  flex: 1;
+  width: 56%;
+  max-height: 70%;
+  min-height: 60px;
+  padding: 12px 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  gap: 9px;
+  border: 2px solid #667482;
+  border-radius: 9px;
+  background: linear-gradient(100deg, #28333e, #87929c 45%, #303c47);
+  box-shadow:
+    inset 0 0 8px #0009,
+    0 5px 10px #0008;
+  transform: perspective(300px) rotateX(4deg);
+}
+
+.pedal-metal span {
+  display: block;
+  width: 100%;
+  height: 5px;
+  flex: 0 0 5px;
+  border-radius: 5px;
+  background: linear-gradient(180deg, #c0c8ce, #4c5965);
+  box-shadow: 0 2px 2px #0008;
+}
+
+.pedals .control-btn strong {
+  font: 800 clamp(13px, 1.7vw, 23px) 'Barlow Condensed';
+  letter-spacing: 1.3px;
+  text-align: center;
+}
+
+.brake-pedal strong {
+  color: #ffc0c0;
+}
+
+.throttle-pedal strong {
+  color: #a9f0c9;
+}
+
+.pedals .control-btn small {
+  color: #a4b0bd;
+  font-size: 8px;
+  letter-spacing: 1px;
+}
+
+.pedal-levels {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.pedal-levels > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pedal-levels span {
+  width: 65px;
+  color: #9aa8b7;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.level-track {
+  flex: 1;
+  height: 5px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #090f16;
+}
+
+.level-track i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #d46c70;
+  transition: width .06s linear;
+}
+
+.throttle-level i {
+  background: #5bc894;
+}
+
+/* BOTTOM CONTROLS */
+
+.bottom-controls {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 9px 12px;
+}
+
+.gear-control {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding-right: 13px;
+  border-right: 1px solid #354353;
+}
+
+.bottom-label {
+  margin-right: 3px;
+  color: #91a0b0;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.gear-control button {
+  width: 49px;
+  height: 42px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  border-radius: 8px;
+  background: #2a3b4e;
+  color: #f1bb5c;
+}
+
+.gear-control button small {
+  font-size: 7px;
+  font-weight: 800;
+}
+
+.utility-controls {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.control-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  min-height: 43px;
+  padding: 5px;
+  border-radius: 9px;
+  background: linear-gradient(145deg, #2c3d50, #1c2937);
+  border: 1px solid #405267;
+  color: #dce5ee;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .5px;
+}
+
+.control-btn svg {
+  width: 17px;
+  height: 17px;
+  color: #a9b8c7;
+}
+
+.control-btn.active {
+  color: #ffc45c;
+  background: #49371f;
+  border-color: #b98532;
+}
+
+.control-btn.active svg {
+  color: #ffc45c;
+}
+
+.footer {
+  flex: 0 0 13px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #718194;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .8px;
+}
+
+.footer span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #d69b40;
+}
+
+.status-dot.connected {
+  background: #5bd69a;
+  box-shadow: 0 0 8px #5bd69a;
+}
+
+/* HELP */
+
+.help-panel {
+  position: absolute;
+  z-index: 10;
+  top: 70px;
+  right: 20px;
+  width: min(330px, 90vw);
+  padding: 16px;
+  border: 1px solid #465a70;
+  border-radius: 12px;
+  background: #202d3b;
+  box-shadow: 0 15px 40px #0009;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.help-panel p {
+  color: #b2c0ce;
+}
+
+.help-panel button {
+  padding: 8px 13px;
+  border-radius: 7px;
+  background: #e5a940;
+  color: #151b22;
+  font-weight: 800;
+}
+
+/* SMALL LAPTOPS AND SHORT LANDSCAPE SCREENS */
+
+@media (max-height: 650px) and (orientation: landscape) {
+  .app-shell {
+    padding: 7px 10px;
+    gap: 7px;
+  }
+
+  .topbar {
+    flex-basis: 39px;
+    padding-bottom: 5px;
+  }
+
+  .brand-mark {
+    width: 30px;
+    height: 30px;
+  }
+
+  .brand strong {
+    font-size: 17px;
+  }
+
+  .drive-layout {
+    gap: 8px;
+  }
+
+  .steering-panel,
+  .right-panel {
+    padding: 9px;
+  }
+
+  .steering-wheel {
+    width: min(58vh, 48vw, 430px);
+  }
+
+  .wheel-area {
+    gap: 4px;
+  }
+
+  .pedals {
+    margin: 7px 0;
+  }
+
+  .pedals .control-btn {
+    padding-bottom: 9px;
+    gap: 5px;
+  }
+
+  .pedal-metal {
+    min-height: 40px;
+    gap: 5px;
+  }
+
+  .bottom-controls {
+    padding: 5px 8px;
+    gap: 8px;
+  }
+
+  .gear-control button {
+    height: 34px;
+  }
+
+  .control-btn {
+    min-height: 35px;
+  }
+
+  .footer {
+    flex-basis: 10px;
+  }
+}
+
+/* TABLETS AND PORTRAIT PHONES */
+
+@media (orientation: portrait) {
+  .app-shell {
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+    padding: 10px;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: #0c131c;
+  }
+
+  .drive-layout {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .steering-panel {
+    min-height: 48vh;
+  }
+
+  .steering-wheel {
+    width: min(65vw, 390px);
+  }
+
+  .right-panel {
+    min-height: 390px;
+  }
+
+  .pedals {
+    min-height: 300px;
+  }
+
+  .bottom-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .gear-control {
+    justify-content: center;
+    border-right: 0;
+    border-bottom: 1px solid #354353;
+    padding: 0 0 9px;
+  }
+
+  .utility-controls {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .utility-controls .control-btn {
+    min-height: 55px;
+  }
+
+  .footer {
+    padding: 7px 0;
+  }
+}
+
+/* VERY SMALL PHONES */
+
+@media (max-width: 390px) {
+  .brand strong {
+    font-size: 17px;
+  }
+
+  .brand small {
+    font-size: 7px;
+  }
+
+  .connection {
+    padding: 7px;
+    font-size: 8px;
+  }
+
+  .steering-panel {
+    min-height: 43vh;
+  }
+
+  .steering-wheel {
+    width: min(72vw, 330px);
+  }
+
+  .pedals .control-btn strong {
+    font-size: 14px;
+  }
+
+  .pedal-metal {
+    width: 65%;
+  }
+
+  .utility-controls {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* PREVENT TEXT SELECTION AND PAGE GESTURES ON DRIVING CONTROLS */
+
+.steering-wheel,
+.pedals,
+.control-btn,
+.gear-control button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.steering-wheel,
+.pedals .control-btn {
+  touch-action: none;
+}
+
+/* REALISTIC STEERING IMAGE */
+
+.steering-wheel {
+  width: min(75%, 65vh, 560px);
+  aspect-ratio: 1;
+  flex: 0 1 auto;
+  touch-action: none;
+  cursor: grab;
+  transform-origin: center;
+  transition: transform 300ms ease-out;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.steering-wheel:active {
+  cursor: grabbing;
+}
+
+.wheel-image {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  border-radius: 23%;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.wheel-area {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* MOBILE: KEEP WHEEL AND BOTH PEDALS TOGETHER */
+
+@media (max-width: 700px) {
+  .app-shell {
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+    padding: 7px;
+    gap: 7px;
+  }
+
+  .topbar {
+    flex: 0 0 43px;
+    padding-bottom: 5px;
+    gap: 7px;
+  }
+
+  .brand-mark {
+    width: 31px;
+    height: 31px;
+  }
+
+  .brand strong {
+    font-size: 17px;
+  }
+
+  .brand small {
+    font-size: 7px;
+  }
+
+  .connection {
+    padding: 6px 8px;
+    font-size: 7px;
+  }
+
+  .icon-btn {
+    width: 32px;
+    height: 32px;
+  }
+
+  .drive-layout {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+    gap: 7px;
+  }
+
+  .steering-panel,
+  .right-panel {
+    min-width: 0;
+    min-height: 0;
+    padding: 8px;
+    border-radius: 12px;
+  }
+
+  .section-top {
+    flex-wrap: wrap;
+    font-size: 8px;
+    gap: 4px;
+  }
+
+  .mode-switch button {
+    padding: 5px 6px;
+    font-size: 8px;
+  }
+
+  .steering-wheel {
+    width: min(100%, 44vh);
+  }
+
+  .wheel-caption {
+    font-size: 9px;
+  }
+
+  .wheel-subcaption {
+    font-size: 7px;
+  }
+
+  .pedal-heading {
+    font-size: 9px;
+  }
+
+  .pedal-heading small {
+    font-size: 7px;
+  }
+
+  .pedals {
+    flex: 1;
+    min-height: 0;
+    gap: 7px;
+    margin: 8px 0;
+  }
+
+  .pedals .control-btn {
+    padding: 8px 3px;
+    gap: 7px;
+  }
+
+  .pedal-metal {
+    width: 75%;
+    min-height: 65px;
+    gap: 7px;
+  }
+
+  .pedals .control-btn strong {
+    font-size: clamp(11px, 3vw, 17px);
+  }
+
+  .pedals .control-btn small {
+    font-size: 7px;
+  }
+
+  .pedal-levels span {
+    width: 48px;
+    font-size: 7px;
+  }
+
+  .bottom-controls {
+    flex: 0 0 auto;
+    padding: 6px;
+    gap: 6px;
+    border-radius: 10px;
+  }
+
+  .gear-control {
+    gap: 4px;
+    padding-right: 6px;
+  }
+
+  .gear-control button {
+    width: 35px;
+    height: 35px;
+  }
+
+  .bottom-label {
+    font-size: 7px;
+  }
+
+  .utility-controls {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 3px;
+  }
+
+  .utility-controls .control-btn {
+    min-height: 35px;
+    padding: 3px 1px;
+    font-size: 6px;
+    gap: 2px;
+  }
+
+  .utility-controls .control-btn svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .footer {
+    flex: 0 0 11px;
+    font-size: 6px;
+  }
+}
+
+/* SMALL PHONE WIDTH */
+
+@media (max-width: 390px) {
+  .drive-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, .85fr);
+  }
+
+  .steering-wheel {
+    width: min(100%, 40vh);
+  }
+
+  .section-top {
+    font-size: 7px;
+  }
+
+  .mode-switch button {
+    padding: 4px;
+  }
+
+  .pedal-metal {
+    width: 82%;
+  }
+
+  .pedals .control-btn strong {
+    font-size: 10px;
+  }
+
+  .utility-controls .control-btn {
+    font-size: 5px;
+  }
+}
+
+/* LANDSCAPE PHONE */
+
+@media (max-width: 950px) and (orientation: landscape) {
+  .app-shell {
+    padding: 5px 8px;
+    gap: 5px;
+  }
+
+  .drive-layout {
+    grid-template-columns: 1.15fr .85fr;
+  }
+
+  .steering-wheel {
+    width: min(85%, 67vh);
+  }
+
+  .pedal-metal {
+    max-height: 65%;
+  }
+}
+
+/* VERY SHORT SCREEN */
+
+@media (max-height: 430px) {
+  .topbar {
+    flex-basis: 34px;
+  }
+
+  .drive-layout {
+    gap: 5px;
+  }
+
+  .steering-wheel {
+    width: min(80%, 57vh);
+  }
+
+  .pedals {
+    margin: 4px 0;
+  }
+
+  .pedal-metal {
+    min-height: 35px;
+  }
+
+  .bottom-controls {
+    padding: 4px;
+  }
+
+  .footer {
+    display: none;
+  }
+}
+.wheel-area {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  overflow: hidden;
+}
+
+.steering-wheel {
+  width: min(75vw, 420px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform 0.04s linear;
+}
+
+.wheel-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: transparent;
+  pointer-events: none;
+  user-select: none;
+}
+
+.wheel-caption {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  color: #eeb34e;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+.wheel-subcaption {
+  color: #8795a5;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+/* =========================================
+   ROADLINK - MOBILE DASHBOARD FINAL OVERRIDE
+========================================= */
+
+/* Prevent unwanted scrolling */
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+.app-shell {
+  width: 100%;
+  height: 100dvh;
+  min-height: 0;
+  padding: 7px;
+  gap: 7px;
+  overflow: hidden;
+}
+
+/* HEADER */
+.topbar {
+  flex: 0 0 48px;
+  min-height: 0;
+  padding-bottom: 5px;
+}
+
+.brand-mark {
+  flex-shrink: 0;
+}
+
+/* MAIN DRIVING AREA */
+.drive-layout {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: 8px;
+}
+
+.steering-panel,
+.right-panel {
+  min-width: 0;
+  min-height: 0;
+  padding: 10px;
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+/* STEERING */
+.section-top {
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
+}
+
+.wheel-area {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  overflow: hidden;
+}
+
+.steering-wheel {
+  width: min(100%, 62vh, 560px);
+  max-width: 100%;
+  aspect-ratio: 1 / 1;
+  flex: 0 1 auto;
+  display: grid;
+  place-items: center;
+  transform-origin: center;
+  touch-action: none;
+  cursor: grab;
+  transition: transform 0.08s linear;
+  filter: drop-shadow(0 10px 12px #0009);
+}
+
+.wheel-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 0;
+  background: transparent;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.wheel-caption {
+  flex: 0 0 auto;
+  font-size: 10px;
+  gap: 10px;
+}
+
+.wheel-subcaption {
+  flex: 0 0 auto;
+  font-size: 8px;
+}
+
+.steering-status {
+  flex: 0 0 15px;
+}
+
+/* PEDALS */
+.right-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.pedal-heading {
+  flex: 0 0 22px;
+}
+
+.pedals {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  margin: 8px 0;
+}
+
+.pedals .control-btn {
+  min-width: 0;
+  min-height: 0;
+  padding: 9px 5px;
+  gap: 9px;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.pedal-metal {
+  flex: 0 1 65%;
+  width: 78%;
+  min-height: 45px;
+  max-height: 65%;
+  padding: 9px 7px;
+  gap: 7px;
+}
+
+.pedal-metal span {
+  height: 5px;
+  flex: 0 0 5px;
+}
+
+.pedals .control-btn strong {
+  flex: 0 0 auto;
+  font-size: clamp(11px, 1.5vw, 20px);
+  line-height: 1.1;
+  white-space: normal;
+}
+
+.pedals .control-btn small {
+  flex: 0 0 auto;
+  font-size: 8px;
+}
+
+.pedal-levels {
+  flex: 0 0 auto;
+  gap: 7px;
+  padding-bottom: 2px;
+}
+
+/* BOTTOM CONTROL BAR */
+.bottom-controls {
+  flex: 0 0 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  padding: 7px;
+  overflow: hidden;
+}
+
+.gear-control {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 5px;
+  padding-right: 8px;
+  padding-bottom: 0;
+  border-right: 1px solid #354353;
+  border-bottom: 0;
+}
+
+.gear-control button {
+  width: clamp(34px, 6vw, 60px);
+  height: 43px;
+}
+
+.utility-controls {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.utility-controls .control-btn {
+  min-width: 0;
+  min-height: 43px;
+  padding: 3px 1px;
+  font-size: clamp(6px, 0.8vw, 10px);
+  gap: 3px;
+}
+
+.utility-controls .control-btn svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* FOOTER */
+.footer {
+  flex: 0 0 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* =========================================
+   MOBILE LANDSCAPE
+========================================= */
+
+@media (max-width: 950px) and (orientation: landscape) {
+  .app-shell {
+    padding: 5px 8px;
+    gap: 5px;
+  }
+
+  .topbar {
+    flex-basis: 42px;
+  }
+
+  .drive-layout {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: 7px;
+  }
+
+  .steering-panel,
+  .right-panel {
+    padding: 8px;
+  }
+
+  .steering-wheel {
+    width: min(100%, 65vh);
+  }
+
+  .pedals {
+    gap: 6px;
+    margin: 5px 0;
+  }
+
+  .pedal-metal {
+    width: 78%;
+    min-height: 35px;
+  }
+
+  .bottom-controls {
+    padding: 5px;
+    gap: 5px;
+  }
+
+  .gear-control button {
+    height: 37px;
+  }
+
+  .utility-controls .control-btn {
+    min-height: 37px;
+  }
+
+  .footer {
+    flex-basis: 10px;
+    font-size: 6px;
+  }
+}
+
+/* =========================================
+   SMALL PORTRAIT PHONES
+========================================= */
+
+@media (max-width: 600px) and (orientation: portrait) {
+  .app-shell {
+    height: 100dvh;
+    padding: 5px;
+    gap: 5px;
+  }
+
+  .topbar {
+    flex-basis: 42px;
+  }
+
+  .drive-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+    gap: 5px;
+  }
+
+  .steering-panel,
+  .right-panel {
+    padding: 5px;
+  }
+
+  .section-top {
+    flex-wrap: wrap;
+    gap: 3px;
+  }
+
+  .mode-switch button {
+    padding: 5px;
+    font-size: 7px;
+  }
+
+  .steering-wheel {
+    width: min(100%, 30vh);
+  }
+
+  .pedal-metal {
+    width: 85%;
+    min-height: 30px;
+  }
+
+  .pedals .control-btn strong {
+    font-size: 10px;
+  }
+
+  .bottom-controls {
+    gap: 4px;
+  }
+
+  .gear-control {
+    gap: 3px;
+    padding-right: 4px;
+  }
+
+  .gear-control button {
+    width: 29px;
+    height: 34px;
+  }
+
+  .utility-controls {
+    gap: 2px;
+  }
+
+  .utility-controls .control-btn {
+    font-size: 5px;
+    min-height: 34px;
+  }
+
+  .utility-controls .control-btn svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .footer {
+    display: none;
+  }
+}
+
+/* SHORT LANDSCAPE SCREENS */
+@media (max-height: 430px) and (orientation: landscape) {
+  .topbar {
+    flex-basis: 32px;
+  }
+
+  .brand-mark {
+    width: 27px;
+    height: 27px;
+  }
+
+  .brand strong {
+    font-size: 15px;
+  }
+
+  .brand small {
+    font-size: 6px;
+  }
+
+  .steering-wheel {
+    width: min(100%, 55vh);
+  }
+
+  .wheel-caption {
+    font-size: 8px;
+  }
+
+  .pedal-metal {
+    min-height: 25px;
+  }
+
+  .pedals .control-btn {
+    gap: 4px;
+    padding: 4px;
+  }
+
+  .bottom-controls {
+    padding: 3px;
+  }
+
+  .footer {
+    display: none;
+  }
+}
