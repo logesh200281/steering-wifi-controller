@@ -1,7 +1,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { io } from "socket.io-client";
-
+import steeringImage from "../public/Steering.png";
 import {
   Wifi,
   WifiOff,
@@ -177,7 +177,7 @@ function SteeringWheel({ value, onChange, onRelease }) {
       >
         <img
           className="wheel-image"
-          src="../public/Steering.png"
+          src={steeringImage}
           alt="Steering Wheel"
           draggable="false"
         />
