@@ -11,7 +11,7 @@ const httpServer = createServer((req, res) => {
   });
 
   res.end(JSON.stringify({
-    app: "ETS2 Wi-Fi Controller",
+    app: "TruckPilot Universal Controller",
     status: "online"
   }));
 });
@@ -25,27 +25,110 @@ const io = new Server(httpServer, {
 });
 
 const neutral = {
+  controllerMode: "wheel",
+
   steering: 0,
   throttle: 0,
   brake: 0,
+
+  leftStickX: 0,
+  leftStickY: 0,
+  rightStickX: 0,
+  rightStickY: 0,
+
+  lt: 0,
+  rt: 0,
+
   handbrake: false,
   gearUp: false,
   gearDown: false,
+
   left: false,
   right: false,
   hazards: false,
   lights: false,
   horn: false,
-  camera: false
+  camera: false,
+
+  a: false,
+  b: false,
+  x: false,
+  y: false,
+
+  lb: false,
+  rb: false,
+
+  l3: false,
+  r3: false,
+
+  start: false,
+  back: false,
+
+  dpadUp: false,
+  dpadDown: false,
+  dpadLeft: false,
+  dpadRight: false
 };
 
 let bridgeSocket = null;
 
 function clamp(value, min, max) {
   const n = Number(value);
+
   return Number.isFinite(n)
     ? Math.max(min, Math.min(max, n))
     : 0;
+}
+
+function cleanInput(input) {
+  return {
+    controllerMode:
+      input.controllerMode === "gamepad"
+        ? "gamepad"
+        : "wheel",
+
+    steering: clamp(input.steering, -1, 1),
+    throttle: clamp(input.throttle, 0, 1),
+    brake: clamp(input.brake, 0, 1),
+
+    leftStickX: clamp(input.leftStickX, -1, 1),
+    leftStickY: clamp(input.leftStickY, -1, 1),
+    rightStickX: clamp(input.rightStickX, -1, 1),
+    rightStickY: clamp(input.rightStickY, -1, 1),
+
+    lt: clamp(input.lt ?? input.brake, 0, 1),
+    rt: clamp(input.rt ?? input.throttle, 0, 1),
+
+    handbrake: !!input.handbrake,
+    gearUp: !!input.gearUp,
+    gearDown: !!input.gearDown,
+
+    left: !!input.left,
+    right: !!input.right,
+    hazards: !!input.hazards,
+    lights: !!input.lights,
+    horn: !!input.horn,
+    camera: !!input.camera,
+
+    a: !!input.a,
+    b: !!input.b,
+    x: !!input.x,
+    y: !!input.y,
+
+    lb: !!input.lb,
+    rb: !!input.rb,
+
+    l3: !!input.l3,
+    r3: !!input.r3,
+
+    start: !!input.start,
+    back: !!input.back,
+
+    dpadUp: !!input.dpadUp,
+    dpadDown: !!input.dpadDown,
+    dpadLeft: !!input.dpadLeft,
+    dpadRight: !!input.dpadRight
+  };
 }
 
 function sendToBridge(state) {
@@ -67,7 +150,6 @@ function updatePhoneStatus() {
 io.on("connection", (socket) => {
   const role = socket.handshake.auth?.role;
 
-  // Windows Python bridge
   if (role === "bridge") {
     bridgeSocket = socket;
 
@@ -88,7 +170,6 @@ io.on("connection", (socket) => {
     return;
   }
 
-  // Mobile controller
   socket.join("phones");
 
   console.log("Phone connected:", socket.id);
@@ -100,27 +181,11 @@ io.on("connection", (socket) => {
   socket.on("controller:input", (input) => {
     if (!input || typeof input !== "object") return;
 
-    const clean = {
-      steering: clamp(input.steering, -1, 1),
-      throttle: clamp(input.throttle, 0, 1),
-      brake: clamp(input.brake, 0, 1),
-      handbrake: !!input.handbrake,
-      gearUp: !!input.gearUp,
-      gearDown: !!input.gearDown,
-      left: !!input.left,
-      right: !!input.right,
-      hazards: !!input.hazards,
-      lights: !!input.lights,
-      horn: !!input.horn,
-      camera: !!input.camera
-    };
-
-    sendToBridge(clean);
+    sendToBridge(cleanInput(input));
   });
 
   socket.on("disconnect", () => {
     console.log("Phone disconnected:", socket.id);
-
     sendToBridge(neutral);
   });
 });
@@ -132,5 +197,5 @@ setInterval(() => {
 }, 250);
 
 httpServer.listen(PORT, "0.0.0.0", () => {
-  console.log(`ETS2 Controller server listening on port ${PORT}`);
+  console.log(`TruckPilot server listening on port ${PORT}`);
 });
